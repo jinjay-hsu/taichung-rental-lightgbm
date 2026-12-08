@@ -146,8 +146,8 @@ python -m pip install -r requirements.txt
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-solara run app.py --host=0.0.0.0 --port=8765
+python -m pip install -r requirements.txt
+python -m solara run app.py --host=0.0.0.0 --port=8765
 ```
 
 - 看到 `Solara server is starting at http://0.0.0.0:8765` 就是啟動了。App 執行期間終端機會一直被占用，這是正常的。
@@ -241,7 +241,7 @@ Codespace 執行中會消耗核心小時額度（第二節），停止後只計�
 - **自動停止：** 閒置 30 分鐘會自動停止。
 - **重新開啟：**
   - 回到自己的 fork 按 `Code → Codespaces`，點已經建立的 Codespace；也可以從 `https://github.com/codespaces` 開啟。
-  - 已安裝的套件與下載的檔案都還在，只要重新執行第五節第 1 步的 `solara run`。
+  - 已安裝的套件與下載的檔案都還在，只要重新執行第五節第 1 步的 `python -m solara run`。
   - 如果出現 `ModuleNotFoundError`，再執行一次 `python -m pip install -r requirements.txt`。
 - **自動刪除：** 停止後超過 30 天沒有使用，GitHub 會自動刪除這個 Codespace，裡面**沒有 push 的修改會一起消失**。做期末加分的組，改完一定要 push（第七節）。
 - **刪除：** 作業完成、確定不再使用時，到 `https://github.com/codespaces` 按 `⋯` → `Delete`，釋放儲存空間。刪除不影響你的 fork，之後要用再開新的 Codespace 即可。
@@ -272,7 +272,7 @@ git push origin main
 
 | 檔案或資料夾 | 角色 |
 |---|---|
-| `app.py` | Solara App 的入口。`solara run app.py` 會從這裡載入 `src/ui.py` 的 `Page`。 |
+| `app.py` | Solara App 的入口。`python -m solara run app.py` 會從這裡載入 `src/ui.py` 的 `Page`。 |
 | `src/__init__.py` | 讓 Python 把 `src` 資料夾視為 package，才能寫 `from src.ui import Page`。檔案裡只有一行說明，沒有程式邏輯。 |
 | `src/config.py` | 專案設定：資料與模型的路徑、模型特徵欄位、POI 圖層、座標系統、特徵說明文字。 |
 | `src/model.py` | 模型的訓練、載入與預測，也負責計算 `Wy`、`W_pet_friendly` 等空間落後變數。 |
@@ -305,7 +305,7 @@ App 會讀兩個環境變數，沒有設定時使用預設值：
 
 ```bash
 export APP_MAP_MAX_POINTS=5000
-solara run app.py --host=0.0.0.0 --port=8765
+python -m solara run app.py --host=0.0.0.0 --port=8765
 ```
 
 - `export` 只對目前這個終端機有效。
@@ -495,7 +495,7 @@ artifacts/spatial_cache.joblib
 
 ### 6. 改完後的檢查
 
-1. 按 `Ctrl + C` 停止 App，重新執行 `solara run app.py --host=0.0.0.0 --port=8765`。
+1. 按 `Ctrl + C` 停止 App，重新執行 `python -m solara run app.py --host=0.0.0.0 --port=8765`。
 2. 操作一次主要功能，並確認使用限制看得到。原本的功能有保留的話，也要確認沒有壞掉。
 3. 用 `git status` 確認要保存的檔案，照第七節 push 到自己的 fork。重新訓練過的話，`artifacts/` 的 joblib 也要一起 push。
 4. 照第五節第 7 步把 Port 設成 Public，用另一台電腦或手機開一次，確認現場能展示，再改回 Private。
@@ -511,7 +511,7 @@ git lfs pull
 ls -lh artifacts/ POIs/ | head
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-solara run app.py --host=0.0.0.0 --port=8765
+python -m solara run app.py --host=0.0.0.0 --port=8765
 ```
 
 接著依序完成：
